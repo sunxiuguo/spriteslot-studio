@@ -3,6 +3,15 @@
 
 Ordinary texture packers optimize or sort your frames. SpriteSlot keeps a fixed row for each action and deliberately reserves empty columns. Your body, clothing, and equipment layers share identical cell coordinates; adding a frame to one action within the reserved capacity does not move the other actions. Use it as a local pre-engine handoff tool, not an optimized texture packer or full image editor.
 
+## See the revision workflow
+
+| Initial synthetic sample | Fifth walk frame added |
+| --- | --- |
+| ![Initial synthetic SpriteSlot layout: three action rows, six slots per row, nine active slots, and two aligned layers.](docs/screenshots/synthetic-initial.png) | ![Revised synthetic layout: a fifth walk frame occupies an existing reserved slot; the other action rows retain their coordinates.](docs/screenshots/synthetic-revision.png) |
+| 9 active slots across idle, walk and jump, in a 384 × 192 atlas. | 10 active slots at the same atlas size; idle and jump coordinates do not move. |
+
+These are real browser screenshots using the included generated sample, not production game art. The preview is advisory; the native Pillow and Godot tests verify existing frame coordinates and pixels across revisions.
+
 ## Quick start
 Python 3.11+ and Pillow. For a new private virtual environment:
 ```sh
